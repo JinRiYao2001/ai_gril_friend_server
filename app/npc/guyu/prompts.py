@@ -5,7 +5,7 @@
   2. build_actress_system_prompt → 演员节点的 system prompt（人设 + 执导指令）
 """
 
-from app.agent.state import AgentState
+from app.npc.guyu.state import AgentState
 from app.npc.guyu.persona import (
     MOOD_BEHAVIORS,
     PERSONA_CORE,

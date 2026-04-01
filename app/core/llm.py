@@ -28,6 +28,7 @@ def get_llm(temperature: float = 0.7, max_tokens: int | None = None) -> ChatOpen
         api_key=settings.llm_api_key,
         model=settings.llm_model,
         temperature=temperature,
+        extra_body={"thinking": False},
     )
     if max_tokens is not None:
         kwargs["max_tokens"] = max_tokens
