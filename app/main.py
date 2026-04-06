@@ -1,38 +1,13 @@
-from contextlib import asynccontextmanager
-
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.router import router
-from app.memory.long_term import ensure_collections
+from app.config import settings
+from app.routers import auth
 
+app = FastAPI(title="AI GirlFriend Server", version="0.1.0")
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # ── 启动时 ──────────────────────────────────
-    await ensure_collections()
-    yield
-    # ── 关闭时（暂无需要清理的资源）────────────────
+app.include_router(auth.router)
 
+if settings.dev_mode:
+    from app.routers import dev
 
-app = FastAPI(
-    title="AI Girlfriend Server",
-    description="AI女友养成社交App后端",
-    version="0.1.0",
-    lifespan=lifespan,
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-app.include_router(router)
-
-
-@app.get("/")
-async def root() -> dict:
-    return {"message": "AI Girlfriend Server is running"}
+    app.include_router(dev.router)
