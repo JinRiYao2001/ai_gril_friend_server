@@ -212,3 +212,6 @@ npc/
 
 # Docker local data volumes
 dockers/local_development/data/
+
+.env
+.env.example
