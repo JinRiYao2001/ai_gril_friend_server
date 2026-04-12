@@ -172,7 +172,6 @@ async def chat_with_npc(
         user_id=str(current_user_id),
         npc_id=str(npc_id),
         query=body.message,
-        top_k=5,
     )
 
     # 7. 路由到对应 agent 并调用（graph.invoke 是同步的，放线程池）

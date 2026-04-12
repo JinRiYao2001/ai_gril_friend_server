@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     aws_s3_region: str = "us-east-1"
 
     # Local LLM proxy (LM Studio / Ollama / vLLM compatible)
-    llm_base_url: str = "http://localhost:8080/v1"
+    llm_base_url: str = "http://localhost:9090/v1"
     llm_api_key: str = "test"
     llm_model: str = "llm"
     llm_embedding_model: str = "embedding"
@@ -37,6 +37,12 @@ class Settings(BaseSettings):
     # Qdrant
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: Optional[str] = None
+
+    # LangSmith tracing（留空则不启用）
+    langchain_tracing_v2: bool = False
+    langchain_api_key: Optional[str] = None
+    langchain_project: str = "ai-girlfriend"
+    langchain_endpoint: str = "https://api.smith.langchain.com"
 
 
 settings = Settings()
