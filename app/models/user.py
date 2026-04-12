@@ -1,31 +1,21 @@
 import uuid
-from datetime import datetime
-
-from sqlalchemy import Boolean, String, text
-from sqlalchemy.dialects.postgresql import UUID
+from typing import Optional
+from sqlalchemy import String, Text, Boolean, Index
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
+from app.models.base import Base, TimestampMixin
 
-from app.models.base import Base
 
-
-class User(Base):
+class User(Base, TimestampMixin):
     __tablename__ = "users"
+    __table_args__ = (Index("ix_users_email", "email", unique=True),)
 
     id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
-        primary_key=True,
-        server_default=text("gen_random_uuid()"),
+        PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
-    username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
-    hashed_password: Mapped[str] = mapped_column(String, nullable=False)
-    display_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    avatar_url: Mapped[str | None] = mapped_column(String, nullable=True)
-    # 预留字段：接入邮箱验证时使用
-    email: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
-    is_verified: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default="true"
-    )
-    is_active: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default="true"
-    )
-    created_at: Mapped[datetime] = mapped_column(server_default=text("now()"))
+    email: Mapped[str] = mapped_column(String(255), nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    nickname: Mapped[str] = mapped_column(String(100), nullable=False)
+    avatar_key: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)

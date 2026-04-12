@@ -1,19 +1,14 @@
 import asyncio
 from logging.config import fileConfig
-
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-
 from alembic import context
-
 from app.config import settings
 from app.models.base import Base
-import app.models  # noqa: F401 — 触发所有 model 的 import，让 Alembic 感知到所有表
+import app.models  # noqa: F401 — registers all ORM models with Base.metadata
 
 config = context.config
-
-# 从 pydantic-settings 注入数据库 URL，覆盖 alembic.ini 中的占位符
 config.set_main_option("sqlalchemy.url", settings.database_url)
 
 if config.config_file_name is not None:

@@ -208,3 +208,7 @@ __marimo__/
 
 CLAUDE.md
 *.egg-info
+npc/
+
+# Docker local data volumes
+dockers/local_development/data/

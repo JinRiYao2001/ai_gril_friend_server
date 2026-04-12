@@ -1,1 +1,10 @@
-Generic single-database configuration.
+Async Alembic migrations for AI Girlfriend Server.
+
+Generate a new migration:
+  alembic revision --autogenerate -m "description"
+
+Apply migrations:
+  alembic upgrade head
+
+Rollback one step:
+  alembic downgrade -1
